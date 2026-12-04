@@ -16,12 +16,10 @@ class CreateAddressesTable extends Migration
         Schema::create('master_addresses', function (Blueprint $table) {
             $table->id();
             $table->integer('type');
-            $table->text('address')->index();
+            $table->text('address');
             $table->morphs('address');
-            $table->unsignedBigInteger('user_id');
+            $table->foreignId('user_id')->constrained('users');
             $table->timestamps();
-
-            $table->foreign('user_id')->references('id')->on('users');
         });
     }
 
