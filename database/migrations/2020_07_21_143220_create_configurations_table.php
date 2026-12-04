@@ -17,10 +17,8 @@ class CreateConfigurationsTable extends Migration
             $table->id();
             $table->string('name')->index();
             $table->text('config');
-            $table->unsignedInteger('user_id');
+            $table->foreignId('user_id')->constrained('users');
             $table->timestamps();
-
-            $table->foreign('user_id')->references('id')->on('users');
         });
     }
 
